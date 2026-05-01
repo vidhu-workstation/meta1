@@ -1,0 +1,370 @@
+---
+// Hero — three angled image columns. One image per column.
+const columns = [
+  {
+    images: ["/images/hbg1.png"],
+    fallback: "linear-gradient(135deg, #1B3D5F 0%, #0E2A47 100%)",
+  },
+  {
+    images: ["/images/hbg2.png"],
+    fallback: "linear-gradient(160deg, #0E2A47 0%, #081B30 100%)",
+  },
+  {
+    images: ["/images/hbg3.png"],
+    fallback: "linear-gradient(135deg, #081B30 0%, #1B3D5F 100%)",
+  },
+];
+---
+
+<section class="hero relative isolate overflow-hidden">
+
+  <!-- Three angled image columns -->
+  <div class="hero-stage" aria-hidden="true">
+    {columns.map((col, ci) => (
+      <div class={`hero-col hero-col-${ci + 1}`} data-col={ci}>
+        <div class="hero-col-inner">
+          {col.images.map((src, ii) => (
+            <div
+              class={`hero-slide ${ii === 0 ? "is-active" : ""}`}
+              data-idx={ii}
+              style={`background-image: url('${src}'), ${col.fallback}; background-color: var(--navy-deep);`}
+            />
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <!-- Atmospheric overlays -->
+  <div class="hero-veil" aria-hidden="true"></div>
+  <div class="hero-grain" aria-hidden="true"></div>
+
+  <!-- Content -->
+  <div class="container hero-content">
+    <div class="hero-meta animate-[fade-up_900ms_var(--ease-soft)_both]">
+      <span class="hero-line"></span>
+      <span class="hero-eyebrow">Re-engineering Minds · Since 2018</span>
+    </div>
+
+    <h1 class="hero-title">
+      <span class="hero-title-line line-1 animate-[fade-up_1000ms_var(--ease-soft)_120ms_both]">
+        Re-engineering <em>Minds.</em>
+      </span>
+      <span class="hero-title-line line-3 animate-[fade-up_1000ms_var(--ease-soft)_280ms_both]">
+        Building Million-Dollar Teams.
+      </span>
+    </h1>
+
+    <p class="hero-lede animate-[fade-up_900ms_var(--ease-soft)_500ms_both]">
+      Meta Minds is a premier training hub built around proprietary cognitive
+      frameworks — engineered to transform corporate sales teams, founders and
+      leaders. Twenty years inside Fortune 500 boardrooms, distilled into a
+      proven Process.
+    </p>
+
+    <div class="hero-actions animate-[fade-up_900ms_var(--ease-soft)_650ms_both]">
+      <a href="/contact" class="btn btn-on-dark">
+        Book A Strategy Call
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+      <a href="/services" class="btn btn-ghost-light">Explore Programs</a>
+    </div>
+
+    <!-- Trust strip on hero -->
+    <div class="hero-trust animate-[fade-in_1200ms_900ms_both]">
+      <div class="trust-item">
+        <strong>10,000+</strong>
+        <span>Professionals Trained</span>
+      </div>
+      <div class="trust-divider"></div>
+      <div class="trust-item">
+        <strong>20+ Years</strong>
+        <span>B2B Sales Experience</span>
+      </div>
+      <div class="trust-divider"></div>
+      <div class="trust-item">
+        <strong>Fortune 500</strong>
+        <span>Industry Trust</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll cue -->
+  <div class="hero-scroll" aria-hidden="true">
+    <span class="scroll-text">Scroll</span>
+    <span class="scroll-line"></span>
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    background: var(--navy-deep);
+    color: var(--cream);
+    padding: 120px 0 100px;
+  }
+
+  /* Stage with 3 angled image columns */
+  .hero-stage {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    z-index: 0;
+  }
+  .hero-col {
+    position: relative;
+    flex: 1;
+    height: 100%;
+    overflow: hidden;
+    transform: skewX(-7deg);
+    margin: 0 -2px;          /* hide subpixel gaps */
+  }
+  .hero-col-inner {
+    position: absolute;
+    inset: -8% -10%;          /* over-extend to compensate for skew */
+    transform: skewX(7deg);
+  }
+  .hero-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1400ms var(--ease-soft),
+                transform 14000ms ease-in-out;
+    transform: scale(1.06);
+    will-change: opacity, transform;
+  }
+  .hero-slide.is-active {
+    opacity: 1;
+    transform: scale(1.18);   /* ken burns drift */
+  }
+
+  /* Stagger column drift offsets so it doesn't feel synced */
+  .hero-col-1 { transform: skewX(-7deg) translateX(-2%); }
+  .hero-col-2 { transform: skewX(-7deg); }
+  .hero-col-3 { transform: skewX(-7deg) translateX(2%); }
+
+  /* Dark veil so text reads */
+  .hero-veil {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(180deg,
+        rgba(8, 27, 48, 0.55) 0%,
+        rgba(8, 27, 48, 0.72) 60%,
+        rgba(8, 27, 48, 0.92) 100%),
+      radial-gradient(900px 500px at 18% 30%, rgba(200,161,75,0.18), transparent 60%),
+      radial-gradient(700px 400px at 85% 70%, rgba(27,61,95,0.4), transparent 60%);
+    pointer-events: none;
+  }
+  .hero-grain {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    opacity: 0.6;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+
+  /* Content layer */
+  .hero-content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 1080px;
+  }
+
+  .hero-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+  .hero-line {
+    width: 48px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .hero-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+  }
+
+  .hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.4rem, 7.6vw, 7rem);
+    line-height: 1;
+    color: var(--cream);
+    font-weight: 700;
+    margin: 0 0 36px;
+    letter-spacing: -0.012em;
+  }
+  .hero-title-line { display: block; }
+  .hero-title .line-1 {
+    white-space: nowrap;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--gold-soft) 0%, var(--gold) 50%, var(--gold-deep) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  .line-3 {
+    font-size: 0.5em;
+    color: rgba(250, 247, 242, 0.85);
+    font-weight: 400;
+    margin-top: 18px;
+    letter-spacing: 0;
+    white-space: normal;
+  }
+
+  /* Very narrow viewports — let it wrap if it has to */
+  @media (max-width: 360px) {
+    .hero-title .line-1 { white-space: normal; }
+  }
+
+  .hero-lede {
+    max-width: 620px;
+    color: rgba(250, 247, 242, 0.78);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 64px;
+  }
+
+  /* Trust strip on hero */
+  .hero-trust {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    max-width: 720px;
+  }
+  .trust-item strong {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+    color: var(--gold-soft);
+    font-weight: 600;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .trust-item span {
+    font-size: 0.82rem;
+    color: rgba(250, 247, 242, 0.65);
+    letter-spacing: 0.04em;
+  }
+  .trust-divider {
+    width: 1px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  /* Scroll cue */
+  .hero-scroll {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: rgba(250, 247, 242, 0.6);
+  }
+  .scroll-text {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(180deg, var(--gold-soft), transparent);
+    position: relative;
+    overflow: hidden;
+  }
+  .scroll-line::before {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: var(--gold);
+    animation: scroll-pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes scroll-pulse {
+    0%   { top: -50%; opacity: 0; }
+    50%  { opacity: 1; }
+    100% { top: 110%; opacity: 0; }
+  }
+
+  @media (max-width: 720px) {
+    .hero { padding: 100px 0 80px; }
+    .hero-col { transform: skewX(-5deg) !important; }
+    .hero-col-inner { transform: skewX(5deg); }
+    .hero-trust { flex-wrap: wrap; gap: 18px 14px; }
+    .trust-divider { display: none; }
+    .hero-scroll { display: none; }
+  }
+</style>
+
+<script is:inline>
+  // Per-column carousel — staggered cycling for cinematic depth
+  (function () {
+    const cols = document.querySelectorAll(".hero-col");
+    if (!cols.length) return;
+
+    cols.forEach((col, ci) => {
+      const slides = col.querySelectorAll(".hero-slide");
+      if (slides.length < 2) return;
+      let idx = 0;
+
+      // staggered start so columns are out of phase
+      setTimeout(() => {
+        setInterval(() => {
+          slides[idx].classList.remove("is-active");
+          idx = (idx + 1) % slides.length;
+          slides[idx].classList.add("is-active");
+        }, 5200);
+      }, ci * 1700);
+    });
+
+    // Subtle parallax on mouse move
+    const stage = document.querySelector(".hero-stage");
+    if (stage && window.matchMedia("(hover: hover)").matches) {
+      document.querySelector(".hero")?.addEventListener("mousemove", (e) => {
+        const r = stage.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        cols.forEach((col, i) => {
+          const depth = (i + 1) * 6;
+          col.style.translate = `${px * depth}px ${py * depth}px`;
+        });
+      });
+    }
+  })();
+</script>

@@ -1,0 +1,265 @@
+---
+// Contact / Lead capture — form is wired to a TODO endpoint.
+// Swap action with your form provider (Formspree, Resend, Formcake, Web3Forms, etc.)
+const formAction = "#"; // TODO: replace with provider endpoint
+---
+
+<section class="contact" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-left reveal">
+      <span class="eyebrow">Start Forging Your Path</span>
+      <h2>Don't wait. <em>Re-engineer your results.</em></h2>
+      <p class="lede">
+        Tell us a little about your team or your goals. We'll schedule a
+        focused 30-minute strategy call to see whether the Process is the right
+        next step for you.
+      </p>
+
+      <ul class="contact-points">
+        <li>
+          <div class="cp-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92V21a1 1 0 0 1-1.11 1A19.86 19.86 0 0 1 2 4.11 1 1 0 0 1 3 3h4.09a1 1 0 0 1 1 .75l1 4a1 1 0 0 1-.27 1L7.21 10.6a16 16 0 0 0 6.19 6.19l1.85-1.61a1 1 0 0 1 1-.27l4 1a1 1 0 0 1 .75 1z"/></svg>
+          </div>
+          <div>
+            <strong>+91 98950 19173</strong>
+            <span>Mon — Sat · 10am to 7pm IST</span>
+          </div>
+        </li>
+        <li>
+          <div class="cp-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>
+          </div>
+          <div>
+            <strong>hello@metaminds.in</strong>
+            <span>Average reply within one business day</span>
+          </div>
+        </li>
+        <li>
+          <div class="cp-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <strong>Kochi, Kerala — India</strong>
+            <span>Programs delivered globally on request</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <form class="contact-form reveal" action={formAction} method="POST" id="lead-form">
+      <h3>Book a strategy call</h3>
+
+      <div class="row">
+        <label class="field">
+          <span>Full Name <em>*</em></span>
+          <input type="text" name="name" required autocomplete="name" />
+        </label>
+        <label class="field">
+          <span>Email <em>*</em></span>
+          <input type="email" name="email" required autocomplete="email" />
+        </label>
+      </div>
+
+      <div class="row">
+        <label class="field">
+          <span>Phone</span>
+          <input type="tel" name="phone" autocomplete="tel" />
+        </label>
+        <label class="field">
+          <span>Company</span>
+          <input type="text" name="company" autocomplete="organization" />
+        </label>
+      </div>
+
+      <label class="field">
+        <span>I'm interested in <em>*</em></span>
+        <select name="interest" required>
+          <option value="">— Select an option —</option>
+          <option>Corporate Sales Training</option>
+          <option>Mind Engineering Framework</option>
+          <option>Private Coaching (Founders / Executives)</option>
+          <option>Speaking / Keynote</option>
+          <option>Something else</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>What are you trying to solve?</span>
+        <textarea name="message" rows="4" placeholder="Tell us about your team, goals, or current challenge."></textarea>
+      </label>
+
+      <!-- honeypot -->
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" />
+
+      <button type="submit" class="btn btn-primary submit">
+        <span class="submit-label">Send Message</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </button>
+
+      <div class="form-msg" data-msg></div>
+
+      <p class="fine">
+        By submitting you agree to our <a href="#">privacy policy</a>. We don't spam — your time is too valuable.
+      </p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .contact {
+    background: linear-gradient(180deg, var(--white) 0%, var(--blue-tint) 100%);
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-left h2 em { font-style: italic; color: var(--gold); }
+  .lede { font-size: 1.1rem; color: var(--ink-soft); margin-bottom: 36px; }
+
+  .contact-points {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 18px;
+  }
+  .contact-points li {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  .cp-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--blue-tint);
+    color: var(--navy);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .contact-points strong {
+    display: block;
+    color: var(--navy);
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .contact-points span {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  /* Form */
+  .contact-form {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    box-shadow: var(--shadow-md);
+  }
+  .contact-form h3 {
+    font-size: 1.5rem;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .field {
+    display: block;
+    margin-bottom: 18px;
+  }
+  .field span {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+  .field span em { color: var(--gold); font-style: normal; }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: var(--ink);
+    background: var(--white);
+    transition: border-color 220ms var(--ease), box-shadow 220ms var(--ease);
+  }
+  .field textarea { resize: vertical; min-height: 110px; }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: 0;
+    border-color: var(--navy);
+    box-shadow: 0 0 0 4px rgba(14, 42, 71, 0.08);
+  }
+
+  .hp { position: absolute; left: -10000px; opacity: 0; pointer-events: none; }
+
+  .submit {
+    margin-top: 8px;
+    padding: 14px 28px;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .form-msg {
+    margin-top: 14px;
+    font-size: 0.9rem;
+    min-height: 1.4em;
+    color: var(--gold-deep);
+  }
+  .form-msg.success { color: var(--navy); }
+  .form-msg.error { color: #B7370E; }
+
+  .fine {
+    margin-top: 18px;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .fine a { color: var(--navy); text-decoration: underline; text-decoration-color: var(--gold); }
+
+  @media (max-width: 900px) {
+    .contact-grid { grid-template-columns: 1fr; gap: 56px; }
+    .row { grid-template-columns: 1fr; }
+    .contact-form { padding: 28px; }
+  }
+</style>
+
+<script is:inline>
+  // Optimistic UX — the actual provider integration replaces the action attribute.
+  const form = document.getElementById("lead-form");
+  const msg = form?.querySelector("[data-msg]");
+  const btn = form?.querySelector(".submit");
+  const label = form?.querySelector(".submit-label");
+
+  form?.addEventListener("submit", async (e) => {
+    if (form.action === window.location.href + "#" || form.getAttribute("action") === "#") {
+      e.preventDefault();
+      // Stub flow until a real form endpoint is wired in.
+      btn.disabled = true;
+      label.textContent = "Sending…";
+      msg.classList.remove("success", "error");
+      setTimeout(() => {
+        msg.textContent = "✓ Thanks — we'll be in touch within one business day. (Connect a form provider to send for real.)";
+        msg.classList.add("success");
+        label.textContent = "Send Message";
+        btn.disabled = false;
+        form.reset();
+      }, 700);
+    }
+  });
+</script>

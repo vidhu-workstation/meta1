@@ -1,0 +1,167 @@
+---
+// Mid-page CTA — splits Corporates vs Founders
+---
+
+<section class="cta-split">
+  <div class="cta-bg" aria-hidden="true"></div>
+  <div class="container">
+    <div class="cta-head reveal">
+      <span class="eyebrow on-dark">Engineering Million-Dollar Sales Teams & Leaders</span>
+      <h2>
+        Stop operating on autopilot.<br />
+        <em>Start engineering growth.</em>
+      </h2>
+      <p>
+        Whether you need to transform a stagnant corporate sales force or rewire
+        your own leadership mindset — the next step is a strategic alignment
+        session with Anoop John.
+      </p>
+    </div>
+
+    <div class="cta-grid">
+      <article class="cta-card spotlight-dark reveal-left">
+        <div class="cta-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21V8l9-5 9 5v13"/>
+            <path d="M9 21v-7h6v7"/>
+          </svg>
+        </div>
+        <div class="cta-tag">For Corporations & Teams</div>
+        <h3>Corporate Sales Training</h3>
+        <p>
+          Equip your B2B sales force with the psychological and tactical
+          frameworks used by India's top-tier organizations to close
+          multi-million-dollar deals.
+        </p>
+        <a href="/contact" class="btn btn-on-dark">Request a Corporate Proposal</a>
+      </article>
+
+      <article class="cta-card spotlight-dark reveal-right" style="--delay: 100ms;">
+        <div class="cta-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        </div>
+        <div class="cta-tag">For Founders & Executives</div>
+        <h3>Business Coaching</h3>
+        <p>
+          Break through operational plateaus. Re-engineer your cognitive
+          approach to leadership, scale your enterprise, and apply for a private
+          coaching engagement.
+        </p>
+        <a href="/contact" class="btn btn-on-dark">Apply for Private Coaching</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-split {
+    position: relative;
+    background: var(--navy);
+    color: var(--cream);
+    overflow: hidden;
+  }
+  .cta-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(700px 400px at 15% 20%, rgba(200,161,75,0.18), transparent 60%),
+      radial-gradient(900px 500px at 85% 80%, rgba(27,61,95,0.6), transparent 60%);
+    pointer-events: none;
+  }
+  .cta-head {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 56px;
+    position: relative;
+  }
+  .cta-head h2 { color: var(--cream); }
+  .cta-head h2 em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--gold-soft) 0%, var(--gold) 50%, var(--gold-deep) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 600;
+  }
+  .cta-head p { color: rgba(250,247,242,0.78); font-size: 1.05rem; }
+  .eyebrow.on-dark { color: var(--gold-soft); }
+
+  .cta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    position: relative;
+  }
+  .reveal { transition-delay: var(--delay, 0ms); }
+
+  .cta-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: var(--radius-lg);
+    padding: 40px 36px;
+    transition: transform 360ms var(--ease), border-color 360ms var(--ease), background 360ms var(--ease);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(200,161,75,0.06), transparent);
+    transition: left 800ms var(--ease);
+  }
+  .cta-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(200, 161, 75, 0.4);
+    background: rgba(255,255,255,0.06);
+  }
+  .cta-card:hover::before { left: 100%; }
+
+  .cta-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(200,161,75,0.15) 0%, rgba(200,161,75,0.05) 100%);
+    border: 1px solid rgba(200, 161, 75, 0.32);
+    color: var(--gold-soft);
+    display: grid;
+    place-items: center;
+    margin-bottom: 22px;
+    transition: transform 380ms var(--ease), border-color 380ms var(--ease), color 380ms var(--ease);
+  }
+  .cta-card:hover .cta-icon {
+    transform: rotate(-6deg) scale(1.06);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .cta-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .cta-card h3 {
+    color: var(--cream);
+    font-size: 1.7rem;
+    margin-bottom: 12px;
+  }
+  .cta-card p {
+    color: rgba(250,247,242,0.75);
+    margin-bottom: 28px;
+  }
+
+  @media (max-width: 800px) {
+    .cta-grid { grid-template-columns: 1fr; }
+    .cta-card { padding: 32px 28px; }
+  }
+</style>

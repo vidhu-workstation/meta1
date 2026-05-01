@@ -1,0 +1,192 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Contact from "../components/Contact.astro";
+
+const items = [
+  { type: "photo", title: "Mind Engineering Cohort · Cochin",        caption: "March 2026", src: "/images/gallery/g1.jpg" },
+  { type: "video", title: "Highlights · Founders' Reset Workshop",   caption: "Bangalore",  src: "/images/gallery/g2.jpg" },
+  { type: "photo", title: "On Stage · Apollo Tyres Leadership",      caption: "Gurgaon",    src: "/images/gallery/g3.jpg" },
+  { type: "photo", title: "Recognition · Excellence in Coaching",   caption: "Delhi",      src: "/images/gallery/g4.jpg" },
+  { type: "video", title: "Inside the Process · Episode 04",         caption: "YouTube",    src: "/images/gallery/g5.jpg" },
+  { type: "photo", title: "Kerala Founder Circle",                    caption: "Trivandrum", src: "/images/gallery/g6.jpg" },
+  { type: "photo", title: "Mount FEARest Book Launch",               caption: "Kochi",      src: "/images/gallery/g7.jpg" },
+  { type: "video", title: "Sales Leadership Summit · Highlights",    caption: "Chennai",    src: "/images/gallery/g8.jpg" },
+  { type: "photo", title: "EagleBurgmann APAC · Workshop",           caption: "Chennai",    src: "/images/gallery/g9.jpg" },
+];
+---
+
+<Layout title="Gallery — Meta Minds">
+  <section class="page-hero">
+    <div class="container">
+      <div class="hero-meta">
+        <span class="hero-line"></span>
+        <span class="hero-eyebrow">Gallery</span>
+      </div>
+      <h1>Beyond the boardroom — <em>leadership in motion.</em></h1>
+      <p class="page-lede">
+        Stages, sessions, summits and the moments that build the Meta Minds story.
+      </p>
+    </div>
+  </section>
+
+  <section class="gallery-full">
+    <div class="container">
+      <div class="filters reveal">
+        <button class="filter is-active" data-filter="all">All</button>
+        <button class="filter" data-filter="photo">Photos</button>
+        <button class="filter" data-filter="video">Videos</button>
+      </div>
+
+      <div class="grid">
+        {items.map((it, i) => (
+          <a href="#" class="g-item reveal" data-type={it.type} style={`--delay: ${(i % 6) * 60}ms`}>
+            <div class="g-img" style={`background-image: url('${it.src}'), linear-gradient(135deg, #1B3D5F 0%, #0E2A47 100%);`} />
+            {it.type === "video" && (
+              <div class="g-play">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            )}
+            <div class="g-grad"></div>
+            <div class="g-meta">
+              <span class="g-type">{it.type === "video" ? "Video" : "Photo"}</span>
+              <h3>{it.title}</h3>
+              <span class="g-cap">{it.caption}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Contact />
+</Layout>
+
+<style>
+  .page-hero {
+    background: linear-gradient(180deg, var(--blue-tint) 0%, var(--white) 100%);
+    padding: clamp(80px, 10vw, 130px) 0 clamp(48px, 6vw, 70px);
+    text-align: center;
+  }
+  .page-hero h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); margin: 0 auto 24px; max-width: 880px; }
+  .page-hero h1 em { font-style: italic; color: var(--gold); font-weight: 500; }
+  .page-lede { max-width: 720px; margin: 0 auto; color: var(--ink-soft); font-size: 1.1rem; line-height: 1.7; }
+  .hero-meta { display: inline-flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+  .hero-line { width: 48px; height: 1px; background: var(--gold); }
+  .hero-eyebrow { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-deep); }
+
+  .gallery-full { background: var(--cream); }
+
+  .filters {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 40px;
+  }
+  .filter {
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 10px 22px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: all 240ms var(--ease);
+  }
+  .filter:hover { color: var(--navy); border-color: var(--navy); }
+  .filter.is-active {
+    background: var(--navy);
+    color: var(--cream);
+    border-color: var(--navy);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .reveal { transition-delay: var(--delay, 0ms); }
+
+  .g-item {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--navy);
+    isolation: isolate;
+    transition: transform 320ms var(--ease), box-shadow 320ms var(--ease);
+  }
+  .g-item:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+  .g-img {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: transform 900ms var(--ease);
+  }
+  .g-item:hover .g-img { transform: scale(1.08); }
+  .g-grad {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(8,27,48,0.95) 100%);
+  }
+  .g-meta {
+    position: absolute;
+    left: 18px; right: 18px; bottom: 16px;
+    color: var(--cream);
+    z-index: 2;
+  }
+  .g-type {
+    display: inline-block;
+    background: rgba(200, 161, 75, 0.92);
+    color: var(--navy-deep);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: var(--radius-pill);
+    margin-bottom: 8px;
+  }
+  .g-meta h3 { font-size: 1.05rem; color: var(--cream); margin: 0 0 4px; line-height: 1.3; }
+  .g-cap { font-size: 0.78rem; color: rgba(250,247,242,0.7); }
+
+  .g-play {
+    position: absolute;
+    top: 16px; right: 16px;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.92);
+    color: var(--navy-deep);
+    display: grid; place-items: center;
+    z-index: 2;
+    transition: background 320ms var(--ease), transform 320ms var(--ease);
+  }
+  .g-item:hover .g-play { background: var(--gold); transform: scale(1.1); }
+
+  @media (max-width: 880px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script is:inline>
+  document.querySelectorAll(".filters .filter").forEach((f) => {
+    f.addEventListener("click", () => {
+      document.querySelectorAll(".filters .filter").forEach((x) => x.classList.remove("is-active"));
+      f.classList.add("is-active");
+      const t = f.dataset.filter;
+      document.querySelectorAll(".g-item").forEach((it) => {
+        const show = t === "all" || it.dataset.type === t;
+        it.style.display = show ? "" : "none";
+      });
+    });
+  });
+</script>

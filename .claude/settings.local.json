@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(npm install tailwindcss @tailwindcss/vite --silent 2>&1)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code} | %{size_download} bytes\\\\n\" http://localhost:4322/)",
+      "Bash(curl -s -o /dev/null -w 'HTTP %{http_code}\\\\n' http://localhost:4322/__TRACKED_VAR__)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\\\\n\" http://localhost:4322/)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code} /events\\\\n\" http://localhost:4322/events)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code} home | %{size_download}b\\\\n\" http://localhost:4322/)",
+      "Bash(curl -s -I http://localhost:4322/images/hbg1.png)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code} | %{size_download}b\\\\n\" http://localhost:4322/)"
+    ]
+  }
+}

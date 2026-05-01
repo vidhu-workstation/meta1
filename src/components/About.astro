@@ -1,0 +1,252 @@
+---
+// About preview — Meta Minds + founder
+---
+
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="about-visual reveal-left">
+      <div class="visual-stack">
+        <div class="visual-tile tile-1" aria-hidden="true">
+          <div class="tile-photo" style="background-image: url('https://picsum.photos/seed/mm-about-stage/900/520');"></div>
+          <div class="tile-overlay"></div>
+          <span class="tile-text">Re-engineering</span>
+          <div class="tile-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <span>Live Programs</span>
+          </div>
+        </div>
+        <div class="visual-tile tile-2" aria-hidden="true">
+          <span class="tile-text">Minds.</span>
+          <div class="tile-flourish" aria-hidden="true">
+            <svg viewBox="0 0 120 60" fill="none">
+              <path d="M2 30 Q 30 5, 60 30 T 118 30" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="visual-card">
+          <div class="vc-meta">
+            <span class="vc-label">CEO & Founder</span>
+            <h3>Anoop John</h3>
+          </div>
+          <p>
+            Mechanical Engineer turned Mind Engineer. Two decades of B2B sales
+            in Fortune 500 boardrooms. Author of <em>Mount FEARest</em>.
+          </p>
+          <a href="/about" class="vc-link">
+            Read his story
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-content reveal-right">
+      <span class="eyebrow">About Meta Minds</span>
+      <h2>The engineer of high-performance sales & minds.</h2>
+      <p class="lede">
+        Meta Minds is a premier training hub headquartered in Kochi, Kerala —
+        delivering elite coaching across India and overseas. We engineer the
+        cognitive blueprint behind sales mastery, founder resilience and
+        leadership excellence.
+      </p>
+      <p>
+        We don't deal in temporary motivational hype. We provide a systematic,
+        proven <em>Process</em> — equipping CEOs, founders and corporate sales
+        teams with the exact mental tools needed to lead, sell and scale under
+        pressure.
+      </p>
+
+      <ul class="about-pillars">
+        <li>
+          <span class="bullet" aria-hidden="true">●</span>
+          Built around the proprietary <strong>Mind Engineering Framework</strong>
+        </li>
+        <li>
+          <span class="bullet" aria-hidden="true">●</span>
+          Trusted by <strong>Muthoot Finance, Apollo Tyres, Geojit, Hero Motocorp</strong>
+        </li>
+        <li>
+          <span class="bullet" aria-hidden="true">●</span>
+          A track record of <strong>10,000+ professionals</strong> elevated
+        </li>
+      </ul>
+
+      <div class="about-actions">
+        <a href="/about" class="btn btn-primary">More About Us</a>
+        <a href="/services" class="btn btn-ghost">Our Programs</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about { background: var(--white); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  /* Visual */
+  .visual-stack { position: relative; max-width: 500px; }
+  .visual-tile {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-lg);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    position: relative;
+    box-shadow: var(--shadow-md);
+  }
+  .tile-1 {
+    background: var(--navy);
+    margin-bottom: 18px;
+  }
+  .tile-1 .tile-photo {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.04);
+    transition: transform 6s ease-in-out;
+    filter: saturate(0.85) contrast(1.05);
+  }
+  .tile-1:hover .tile-photo { transform: scale(1.12); }
+  .tile-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(135deg, rgba(14, 42, 71, 0.55), rgba(8, 27, 48, 0.78)),
+      radial-gradient(400px 200px at 30% 30%, rgba(200,161,75,0.25), transparent 60%);
+    z-index: 1;
+  }
+  .tile-1 .tile-text {
+    position: relative;
+    z-index: 2;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(2.2rem, 4.4vw, 3.2rem);
+    color: var(--cream);
+    font-weight: 500;
+    letter-spacing: -0.005em;
+  }
+  .tile-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px 6px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--navy-deep);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .tile-badge svg { color: var(--gold-deep); }
+
+  .tile-2 {
+    background: linear-gradient(135deg, var(--cream-warm), var(--cream));
+    border: 1px solid var(--line);
+    margin-left: 32px;
+  }
+  .tile-2 .tile-text {
+    font-family: var(--font-serif);
+    font-size: clamp(2.4rem, 4.8vw, 3.6rem);
+    color: var(--navy);
+    font-weight: 700;
+    letter-spacing: -0.012em;
+  }
+  .tile-flourish {
+    position: absolute;
+    bottom: 18px;
+    right: 24px;
+    width: 80px;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+  .tile-flourish svg { width: 100%; height: auto; }
+
+  .visual-card {
+    position: absolute;
+    bottom: -50px;
+    right: -30px;
+    width: 280px;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--line);
+    animation: vc-float 7s ease-in-out infinite;
+  }
+  @keyframes vc-float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-10px); }
+  }
+  .vc-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .vc-meta h3 {
+    font-size: 1.35rem;
+    margin: 4px 0 12px;
+  }
+  .visual-card p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .vc-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--navy);
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: gap var(--t-fast) var(--ease);
+  }
+  .vc-link:hover { gap: 10px; }
+
+  /* Content */
+  .about-content .lede {
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+  }
+  .about-content h2 em { font-style: italic; color: var(--gold); }
+  .about-pillars {
+    list-style: none;
+    padding: 0;
+    margin: 32px 0;
+    display: grid;
+    gap: 14px;
+  }
+  .about-pillars li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    color: var(--ink-soft);
+    font-size: 1rem;
+  }
+  .bullet { color: var(--gold); font-size: 0.7rem; padding-top: 6px; }
+  .about-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  @media (max-width: 980px) {
+    .about-grid { grid-template-columns: 1fr; gap: 80px; }
+    .visual-card { right: 0; }
+  }
+  @media (max-width: 520px) {
+    .visual-card { display: none; }
+    .tile-2 { margin-left: 0; }
+  }
+</style>

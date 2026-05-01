@@ -1,0 +1,229 @@
+---
+const testimonials = [
+  {
+    quote:
+      "Anoop's framework didn't just refine our pitch — it rewired how our team thinks under pressure. We closed two of our largest deals within the first quarter of his program.",
+    name: "Rajesh Menon",
+    role: "VP Sales, Apollo Tyres",
+    rating: 5,
+    avatar: "https://picsum.photos/seed/mm-tst-rajesh/200/200",
+  },
+  {
+    quote:
+      "Mind Engineering changed our sales floor culture. The cognitive shift is real — measurable, durable, and visible in our pipeline numbers month over month.",
+    name: "Sneha Pillai",
+    role: "Head of Growth, Geojit",
+    rating: 5,
+    avatar: "https://picsum.photos/seed/mm-tst-sneha/200/200",
+  },
+  {
+    quote:
+      "He doesn't sell motivation. He delivers a process. That distinction is exactly why our founding team finally broke through the plateau we'd been stuck on.",
+    name: "Karthik Iyer",
+    role: "Founder & CEO, Hykon India",
+    rating: 5,
+    avatar: "https://picsum.photos/seed/mm-tst-karthik/200/200",
+  },
+  {
+    quote:
+      "Twenty years in B2B and I rarely encounter trainers who blend boardroom credibility with this depth of psychological insight. Anoop is in a category of his own.",
+    name: "Meera Subramanian",
+    role: "CHRO, Muthoot Finance",
+    rating: 5,
+    avatar: "https://picsum.photos/seed/mm-tst-meera/200/200",
+  },
+];
+---
+
+<section class="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">What Industry Leaders Say</span>
+      <hr class="rule" />
+      <h2>Testimonials are social proof — <em>powerful ways to inspire trust.</em></h2>
+      <p>
+        Voices from CEOs, founders and corporate leaders whose teams have been
+        transformed by the Meta Minds Process.
+      </p>
+    </div>
+
+    <div class="t-rail" id="t-rail">
+      <div class="t-track">
+        {testimonials.map((t) => (
+          <article class="t-card reveal">
+            <div class="t-stars" aria-label={`${t.rating} out of 5 stars`}>
+              {Array.from({ length: t.rating }).map(() => (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+              ))}
+            </div>
+            <p class="t-quote">"{t.quote}"</p>
+            <div class="t-meta">
+              <div class="t-avatar" aria-hidden="true">
+                <img src={t.avatar} alt="" loading="lazy" />
+                <span class="t-initials">
+                  {t.name.split(" ").map((n) => n[0]).join("").slice(0, 2)}
+                </span>
+              </div>
+              <div>
+                <div class="t-name">{t.name}</div>
+                <div class="t-role">{t.role}</div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div class="t-controls">
+      <button class="t-btn" aria-label="Previous testimonial" data-dir="-1">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="t-btn" aria-label="Next testimonial" data-dir="1">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonials {
+    background: linear-gradient(180deg, var(--blue-tint) 0%, var(--white) 100%);
+    overflow: hidden;
+  }
+  h2 em { color: var(--gold); font-style: italic; }
+
+  .t-rail {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    margin: 0 -28px;
+    padding: 8px 28px 32px;
+    scrollbar-width: none;
+  }
+  .t-rail::-webkit-scrollbar { display: none; }
+
+  .t-track {
+    display: flex;
+    gap: 24px;
+  }
+
+  .t-card {
+    flex: 0 0 calc((100% - 24px) / 2);
+    max-width: 540px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 36px 32px;
+    box-shadow: var(--shadow-sm);
+    scroll-snap-align: start;
+    transition: transform 320ms var(--ease), box-shadow 320ms var(--ease);
+    position: relative;
+  }
+  .t-card::before {
+    content: "“";
+    position: absolute;
+    top: 12px;
+    right: 24px;
+    font-family: var(--font-serif);
+    font-size: 5rem;
+    color: var(--gold);
+    opacity: 0.18;
+    line-height: 1;
+  }
+  .t-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+  .t-stars {
+    display: inline-flex;
+    gap: 2px;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+
+  .t-quote {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+
+  .t-meta { display: flex; align-items: center; gap: 14px; }
+  .t-avatar {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
+    color: var(--gold-soft);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+    overflow: hidden;
+    box-shadow: 0 0 0 3px var(--white), 0 0 0 4px var(--gold);
+  }
+  .t-avatar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 2;
+  }
+  .t-initials {
+    position: relative;
+    z-index: 1;
+  }
+  .t-name { font-weight: 700; color: var(--navy); font-size: 0.95rem; }
+  .t-role { color: var(--muted); font-size: 0.85rem; }
+
+  .t-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .t-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--navy);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: all 220ms var(--ease);
+  }
+  .t-btn:hover {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  @media (max-width: 760px) {
+    .t-card { flex: 0 0 calc(100% - 48px); }
+    .t-quote { font-size: 1.05rem; }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const rail = document.getElementById("t-rail");
+    if (!rail) return;
+    const card = rail.querySelector(".t-card");
+    document.querySelectorAll(".t-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        const dir = parseInt(b.dataset.dir || "1", 10);
+        const w = (card?.getBoundingClientRect().width || 400) + 24;
+        rail.scrollBy({ left: w * dir, behavior: "smooth" });
+      });
+    });
+  })();
+</script>

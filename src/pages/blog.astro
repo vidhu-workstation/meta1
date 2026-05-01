@@ -1,0 +1,169 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Contact from "../components/Contact.astro";
+
+const posts = [
+  {
+    cat: "Business Coaching",
+    title: "Master the Psychology of Sales: Powerful Strategies for Massive Success in Negotiations",
+    excerpt: "In the high-pressure environment of 2026, the difference between a closed contract and a missed opportunity rarely comes down to features. Understanding the Psychology of Sales is no longer a 'soft skill' — it is...",
+    img: "/images/blog/p1.jpg",
+    date: "Apr 28, 2026",
+  },
+  {
+    cat: "Leadership",
+    title: "5 Powerful Modern Leadership Strategies to Bridge the Generation Gap in 2026",
+    excerpt: "In the landscape of 2026, the collision between traditional market values and the expectations of a digital-native workforce has created a unique friction point. For many established business owners, the 'command and control' methods that...",
+    img: "/images/blog/p2.jpg",
+    date: "Apr 14, 2026",
+  },
+  {
+    cat: "Sales Strategy",
+    title: "The Best Professional Business Coach: The Ultimate 2026 Guide to Scaling Your Enterprise",
+    excerpt: "The global business landscape has reached a fever pitch in 2026. From massive logistical expansions in emerging trade corridors to the burgeoning tech hubs integrating advanced automation, the modern economy is no longer just a...",
+    img: "/images/blog/p3.jpg",
+    date: "Apr 02, 2026",
+  },
+  {
+    cat: "Sales Leadership",
+    title: "The Best Corporate Sales Trainer Kerala: 5 Ways to Transform Your Sales Team in 2026",
+    excerpt: "In the rapidly evolving economic landscape of 2026, the gap between a struggling Kerala MSME and a market leader is defined by one thing: the calibre of their sales force...",
+    img: "/images/blog/p4.jpg",
+    date: "Mar 22, 2026",
+  },
+  {
+    cat: "Founder Coaching",
+    title: "5 Massive ROI Benefits of Executive Coaching for Tech Founders",
+    excerpt: "In the high-velocity world of the Kerala startup ecosystem, the distance between a 'Seed-funded project' and a 'Scalable Enterprise' is rarely about the code...",
+    img: "/images/blog/p5.jpg",
+    date: "Mar 11, 2026",
+  },
+  {
+    cat: "B2B Sales",
+    title: "5 Proven B2B Sales Strategy Kerala Tactics for Explosive 2026 Growth",
+    excerpt: "Implementing a modern B2B sales strategy Kerala businesses can rely on is no longer a luxury — it is a survival requirement in 2026...",
+    img: "/images/blog/p6.jpg",
+    date: "Feb 28, 2026",
+  },
+];
+---
+
+<Layout title="Blog — Meta Minds">
+  <section class="page-hero">
+    <div class="container">
+      <div class="hero-meta">
+        <span class="hero-line"></span>
+        <span class="hero-eyebrow">Insights · Frameworks · Field Notes</span>
+      </div>
+      <h1>Field notes from <em>the Process.</em></h1>
+      <p class="page-lede">
+        Tactical thinking on sales, leadership and the cognitive frameworks
+        behind sustained high performance.
+      </p>
+    </div>
+  </section>
+
+  <section class="blog">
+    <div class="container">
+      <div class="posts">
+        {posts.map((p, i) => (
+          <article class="post reveal" style={`--delay: ${(i % 3) * 80}ms`}>
+            <a href="#" class="post-img" style={`background-image: url('${p.img}'), linear-gradient(135deg, #1B3D5F 0%, #0E2A47 100%);`}></a>
+            <div class="post-body">
+              <span class="post-cat">{p.cat}</span>
+              <h3><a href="#">{p.title}</a></h3>
+              <p>{p.excerpt}</p>
+              <div class="post-foot">
+                <span>{p.date}</span>
+                <a href="#" class="link-underline">Read more →</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Contact />
+</Layout>
+
+<style>
+  .page-hero {
+    background: linear-gradient(180deg, var(--blue-tint) 0%, var(--white) 100%);
+    padding: clamp(80px, 10vw, 130px) 0 clamp(48px, 6vw, 70px);
+    text-align: center;
+  }
+  .page-hero h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); margin: 0 auto 24px; max-width: 880px; }
+  .page-hero h1 em { font-style: italic; color: var(--gold); font-weight: 500; }
+  .page-lede { max-width: 720px; margin: 0 auto; color: var(--ink-soft); font-size: 1.1rem; line-height: 1.7; }
+  .hero-meta { display: inline-flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+  .hero-line { width: 48px; height: 1px; background: var(--gold); }
+  .hero-eyebrow { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-deep); }
+
+  .blog { background: var(--white); }
+  .posts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .reveal { transition-delay: var(--delay, 0ms); }
+
+  .post {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: transform 320ms var(--ease), box-shadow 320ms var(--ease);
+  }
+  .post:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+  .post-img {
+    display: block;
+    aspect-ratio: 16 / 10;
+    background-size: cover;
+    background-position: center;
+    transition: transform 700ms var(--ease);
+  }
+  .post:hover .post-img { transform: scale(1.04); }
+  .post-body { padding: 28px; flex-grow: 1; display: flex; flex-direction: column; }
+  .post-cat {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-bottom: 12px;
+  }
+  .post h3 {
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  .post h3 a { color: var(--navy); transition: color 220ms var(--ease); }
+  .post h3 a:hover { color: var(--gold); }
+  .post p {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-bottom: 18px;
+    flex-grow: 1;
+  }
+  .post-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .post-foot a { color: var(--navy); font-weight: 600; }
+
+  @media (max-width: 880px) { .posts { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .posts { grid-template-columns: 1fr; } }
+</style>

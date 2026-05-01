@@ -1,0 +1,108 @@
+---
+// Client logos marquee — drop PNGs into /public/images/clients/ and reference here.
+// Until then, names render as elegant text placeholders.
+// Dummy logo plates via placehold.co — swap to real PNGs in /public/images/clients/
+const plate = (name: string) =>
+  `https://placehold.co/220x80/0E2A47/C8A14B?text=${encodeURIComponent(name)}&font=playfair-display`;
+
+const clients = [
+  { name: "Muthoot Finance",  img: plate("Muthoot")     },
+  { name: "Apollo Tyres",     img: plate("Apollo")      },
+  { name: "Geojit",           img: plate("Geojit")      },
+  { name: "Hero Motocorp",    img: plate("Hero")        },
+  { name: "EagleBurgmann",    img: plate("EagleBurgmann") },
+  { name: "Popular Vehicles", img: plate("Popular")     },
+  { name: "Hykon India",      img: plate("Hykon")       },
+  { name: "Noel Builders",    img: plate("Noel")        },
+  { name: "SBI Life",         img: plate("SBI Life")    },
+  { name: "KIED",             img: plate("KIED")        },
+  { name: "Imdaad (Dubai)",   img: plate("Imdaad")      },
+  { name: "Fotis",            img: plate("Fotis")       },
+];
+// duplicate for seamless loop
+const track = [...clients, ...clients];
+---
+
+<section class="marquee-section tight">
+  <div class="container">
+    <div class="section-head reveal" style="margin-bottom: 28px;">
+      <span class="eyebrow">Trusted Partnerships</span>
+      <h2 style="font-size: clamp(1.4rem, 2.4vw, 1.9rem);">
+        Trusted by million-dollar organizations & industry giants.
+      </h2>
+    </div>
+  </div>
+
+  <div class="marquee" aria-label="Client logos">
+    <div class="marquee-track">
+      {track.map((c) => (
+        <div class="logo-cell">
+          {c.img
+            ? <img src={c.img} alt={`${c.name} logo`} loading="lazy" />
+            : <span class="logo-text">{c.name}</span>}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .marquee-section {
+    background: var(--white);
+    overflow: hidden;
+  }
+
+  .marquee {
+    position: relative;
+    overflow: hidden;
+    padding: 32px 0;
+    mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 64px;
+    width: max-content;
+    animation: scroll 38s linear infinite;
+  }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+
+  .logo-cell {
+    flex: 0 0 auto;
+    height: 64px;
+    min-width: 180px;
+    display: grid;
+    place-items: center;
+    padding: 0 24px;
+    border-radius: var(--radius);
+  }
+  .logo-cell img {
+    max-height: 56px;
+    width: auto;
+    opacity: 0.85;
+    border-radius: 6px;
+    transition: opacity var(--t-mid) var(--ease), transform var(--t-mid) var(--ease);
+  }
+  .logo-cell:hover img {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.03);
+  }
+  .logo-text {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    transition: color var(--t-mid) var(--ease);
+  }
+  .logo-cell:hover .logo-text { color: var(--navy); }
+
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; flex-wrap: wrap; justify-content: center; }
+  }
+</style>

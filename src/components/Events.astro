@@ -1,0 +1,379 @@
+---
+const upcoming = [
+  {
+    date: "2026-05-22",
+    title: "Mind Engineering Masterclass",
+    location: "Taj West End · Bangalore",
+    desc: "An intensive one-day program for senior sales leaders and founders ready to install the cognitive blueprint behind elite performance.",
+    cta: "Reserve Seat",
+    type: "Masterclass",
+    img: "https://picsum.photos/seed/mm-event-bangalore-masterclass/800/520",
+  },
+  {
+    date: "2026-06-14",
+    title: "Sales Leadership Summit",
+    location: "Crowne Plaza · Kochi",
+    desc: "A three-hour strategic workshop tailored for VPs and Heads of Sales operating at the Fortune 500 level.",
+    cta: "Reserve Seat",
+    type: "Summit",
+    img: "https://picsum.photos/seed/mm-event-kochi-summit/800/520",
+  },
+  {
+    date: "2026-07-09",
+    title: "Founders' Cognitive Reset",
+    location: "Address Downtown · Dubai",
+    desc: "Closed-door coaching cohort for scaling founders, capped at 12 participants. By application only.",
+    cta: "Apply Now",
+    type: "Cohort",
+    img: "https://picsum.photos/seed/mm-event-dubai-cohort/800/520",
+  },
+];
+
+const recent = [
+  {
+    date: "2026-04-10",
+    title: "Corporate Sales Bootcamp · Muthoot Finance",
+    location: "Kochi HQ",
+    desc: "Two-day immersion with the Muthoot Finance senior sales bench — psychological, tactical, transformative.",
+    type: "Bootcamp",
+    img: "https://picsum.photos/seed/mm-event-muthoot-bootcamp/800/520",
+  },
+  {
+    date: "2026-03-22",
+    title: "EagleBurgmann APAC · Mind Engineering Workshop",
+    location: "Chennai",
+    desc: "Cross-functional cohort from EagleBurgmann's Asia-Pacific leadership team.",
+    type: "Workshop",
+    img: "https://picsum.photos/seed/mm-event-eagleburgmann/800/520",
+  },
+  {
+    date: "2026-03-05",
+    title: "Apollo Tyres Leadership Series",
+    location: "Gurgaon",
+    desc: "Strategic cognitive frameworks delivered to the Apollo Tyres India business unit heads.",
+    type: "Leadership Series",
+    img: "https://picsum.photos/seed/mm-event-apollo-leadership/800/520",
+  },
+];
+
+function fmt(iso: string) {
+  const d = new Date(iso);
+  const m = d.toLocaleString("en-US", { month: "short" });
+  return { day: d.getDate(), month: m.toUpperCase(), year: d.getFullYear() };
+}
+---
+
+<section class="events">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Live Programs · Workshops · Cohorts</span>
+      <hr class="rule" />
+      <h2>Recent & upcoming events.</h2>
+      <p>Where the Process is delivered live. Limited seats — every cohort is intentionally curated.</p>
+    </div>
+
+    <div class="events-tabs reveal">
+      <button class="tab is-active" data-tab="upcoming">Upcoming</button>
+      <button class="tab" data-tab="recent">Recent</button>
+    </div>
+
+    <!-- UPCOMING -->
+    <div class="events-pane is-active" data-pane="upcoming">
+      <div class="events-grid">
+        {upcoming.map((e, i) => {
+          const f = fmt(e.date);
+          return (
+            <article class="event-tile reveal" style={`--delay: ${i * 90}ms`}>
+              <div
+                class="tile-img"
+                style={`background-image: url('${e.img}'), linear-gradient(135deg, #1B3D5F 0%, #0E2A47 100%);`}
+                aria-hidden="true"
+              >
+                <div class="tile-img-grad"></div>
+                <span class="tile-tag">{e.type}</span>
+                <div class="tile-date">
+                  <span class="day">{f.day}</span>
+                  <span class="month">{f.month}</span>
+                </div>
+              </div>
+
+              <div class="tile-body">
+                <h3>{e.title}</h3>
+                <div class="tile-loc">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  {e.location}
+                </div>
+                <p>{e.desc}</p>
+                <a href="/contact" class="tile-cta">
+                  {e.cta}
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+
+    <!-- RECENT -->
+    <div class="events-pane" data-pane="recent">
+      <div class="events-grid">
+        {recent.map((e, i) => {
+          const f = fmt(e.date);
+          return (
+            <article class="event-tile recent reveal" style={`--delay: ${i * 90}ms`}>
+              <div
+                class="tile-img"
+                style={`background-image: url('${e.img}'), linear-gradient(135deg, #1B3D5F 0%, #0E2A47 100%);`}
+                aria-hidden="true"
+              >
+                <div class="tile-img-grad"></div>
+                <span class="tile-tag past">Completed</span>
+                <div class="tile-date">
+                  <span class="day">{f.day}</span>
+                  <span class="month">{f.month}</span>
+                </div>
+              </div>
+
+              <div class="tile-body">
+                <h3>{e.title}</h3>
+                <div class="tile-loc">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  {e.location}
+                </div>
+                <p>{e.desc}</p>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+
+    <div class="events-foot reveal">
+      <a href="/events" class="btn btn-ghost">View All Events</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .events { background: var(--white); }
+
+  .events-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background: var(--blue-tint);
+    border-radius: var(--radius-pill);
+    margin: 0 auto 48px;
+    width: fit-content;
+  }
+  .tab {
+    border: 0;
+    background: transparent;
+    padding: 10px 24px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 240ms var(--ease);
+  }
+  .tab.is-active {
+    background: var(--white);
+    color: var(--navy);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .events-pane { display: none; }
+  .events-pane.is-active { display: block; animation: fade-in 500ms var(--ease) both; }
+
+  /* 3-col tile grid */
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .reveal { transition-delay: var(--delay, 0ms); }
+
+  /* Tile */
+  .event-tile {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: transform 360ms var(--ease),
+                box-shadow 360ms var(--ease),
+                border-color 360ms var(--ease);
+  }
+  .event-tile:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--blue-mist);
+  }
+  .event-tile.recent { opacity: 0.95; }
+
+  /* Image area */
+  .tile-img {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background-size: cover;
+    background-position: center;
+    background-color: var(--navy);
+    overflow: hidden;
+  }
+  .tile-img::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: inherit;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1);
+    transition: transform 900ms var(--ease);
+    z-index: 0;
+  }
+  .event-tile:hover .tile-img::after { transform: scale(1.08); }
+
+  .tile-img-grad {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(8,27,48,0.45) 0%, transparent 35%, transparent 60%, rgba(8,27,48,0.55) 100%);
+    z-index: 1;
+  }
+
+  .tile-tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    display: inline-block;
+    padding: 5px 12px;
+    background: rgba(200, 161, 75, 0.95);
+    color: var(--navy-deep);
+    border-radius: var(--radius-pill);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .tile-tag.past {
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--navy);
+  }
+
+  .tile-date {
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 64px;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    color: var(--navy);
+  }
+  .tile-date .day {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .tile-date .month {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--gold-deep);
+    margin-top: 4px;
+  }
+
+  /* Body below image */
+  .tile-body {
+    padding: 24px 26px 28px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+  .tile-body h3 {
+    font-size: 1.35rem;
+    margin: 0 0 10px;
+    line-height: 1.2;
+    color: var(--navy);
+    transition: color 220ms var(--ease);
+  }
+  .event-tile:hover .tile-body h3 { color: var(--navy-deep); }
+
+  .tile-loc {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+
+  .tile-body p {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0 0 22px;
+    flex-grow: 1;
+  }
+
+  .tile-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--navy);
+    font-weight: 600;
+    font-size: 0.92rem;
+    align-self: flex-start;
+    transition: gap 220ms var(--ease), color 220ms var(--ease);
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+  }
+  .tile-cta:hover {
+    gap: 10px;
+    color: var(--gold-deep);
+    border-bottom-color: var(--gold);
+  }
+
+  .events-foot {
+    text-align: center;
+    margin-top: 56px;
+  }
+
+  @media (max-width: 980px) {
+    .events-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  }
+  @media (max-width: 620px) {
+    .events-grid { grid-template-columns: 1fr; }
+    .tile-body { padding: 22px 22px 24px; }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll(".events-tabs .tab").forEach((t) => {
+      t.addEventListener("click", () => {
+        document.querySelectorAll(".events-tabs .tab").forEach((x) => x.classList.remove("is-active"));
+        document.querySelectorAll(".events-pane").forEach((p) => p.classList.remove("is-active"));
+        t.classList.add("is-active");
+        const tab = t.dataset.tab;
+        document.querySelector(`.events-pane[data-pane="${tab}"]`)?.classList.add("is-active");
+      });
+    });
+  })();
+</script>
